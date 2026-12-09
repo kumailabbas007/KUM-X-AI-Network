@@ -29,9 +29,11 @@ export default {
    const system=AGENT_PROMPTS[body.agent];
    if(!system)return Response.json({error:"Unknown agent"},{status:400,headers});
    if(!env.AI)return Response.json({error:"Workers AI binding is not enabled yet. One Cloudflare setup step remains."},{status:503,headers});
-   const result=await env.AI.run("@cf/zai-org/glm-4.7-flash",{messages:[{role:"system",content:system},{role:"user",content:body.query}],max_tokens:1200});
-   const answer=result.response||result.result?.response||"";
-   if(!answer)return Response.json({error:"The AI model returned no text."},{status:502,headers});
+   const result=await env.AI.run("@cf/zai-org/glm-4.7-flash",{messages:[{role:"system",content:system},{role:"user",content:body.query}],max_completion_tokens:1200,chat_template_kwargs:{enable_thinking:false}});
+   const message=result?.choices?.[0]?.message;
+   const raw= result?.response ?? result?.result?.response ?? message?.content ?? result?.choices?.[0]?.text ?? result?.output_text ?? "";
+   const answer=Array.isArray(raw)?raw.map(part=>typeof part==="string"?part:(part?.text||"")).join(""):typeof raw==="string"?raw:"";
+   if(!answer.trim())return Response.json({error:"The AI model returned an empty reply. Please try again."},{status:502,headers});
    return Response.json({answer,conversation_id:null},{headers});
   } catch(e) { return Response.json({error:"Request failed. Please try again."},{status:500,headers}); }
  }
