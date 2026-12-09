@@ -1,5 +1,5 @@
 // Set this to your deployed Cloudflare Worker URL, including /api. Leave blank until deployed.
-const API_BASE_URL = "";
+const API_BASE_URL = "https://kum-x-api.kumail551255.workers.dev/api";
 const agents = [
 {id:"hq",name:"HQ Manager",icon:"🎛️",desc:"Coordinates the KUM-X operation."},
 {id:"trend",name:"Trend Researcher",icon:"🔎",desc:"Finds topics, signals and evidence."},
