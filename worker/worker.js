@@ -36,3 +36,4 @@ export default {
   } catch(e) { return Response.json({error:"Request failed. Please try again."},{status:500,headers}); }
  }
 };
+// KUM-X deployment trigger: GitHub-connected Worker build.
