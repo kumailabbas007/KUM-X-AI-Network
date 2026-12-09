@@ -1,0 +1,6 @@
+name = "kum-x-ai-network-api"
+main = "worker.js"
+compatibility_date = "2026-12-09"
+
+[vars]
+DIFY_BASE_URL = "https://api.dify.ai/v1"
