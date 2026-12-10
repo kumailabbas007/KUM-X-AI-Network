@@ -1,48 +1,30 @@
 # KUM-X AI — Platform foundation
 
-This is a new platform shell added under `/platform` so the existing seven-agent KUM-X AI Network dashboard remains intact.
+This platform lives under `/platform`; the existing seven-agent dashboard remains untouched.
 
-## Product direction
-- Hybrid experience: familiar AI workspace patterns with original KUM-X identity.
-- Multi-model architecture: model routing behind a server-side API; no provider keys in browser code.
-- Creative studio: realistic video, motion graphics, images and voice workflows.
-- Editable artifacts: local document/code/plan editor in this first UI milestone.
-- Android + desktop: responsive web app; PWA packaging and install testing follow.
+## Implemented in this branch
+- Responsive hybrid workspace shell: Chat, Artifacts, Creative Studio, Projects and Settings.
+- Editable local artifact drafts with copy/export.
+- PWA manifest, icon and offline app-shell service worker.
+- Cloudflare Worker API scaffold with Firebase ID-token verification, Workers AI model selection, CORS allowlist and per-user rate-limit hook.
+- D1 schema and owner-scoped conversation/message persistence endpoints.
+- Health endpoint reports whether auth, AI, rate limiting and D1 bindings exist.
 
-## Included in this first UI milestone
-- Responsive workspace navigation: Chat, Artifacts, Creative Studio, Projects, Settings.
-- Model selector UI (provider adapters are not connected yet).
-- Chat composer with backend endpoint configuration.
-- Local editable artifact drafts with copy/export.
-- Creative brief preparation for realistic video, motion graphics, images and audio.
-- File selection UI (secure upload/analysis API is not implemented yet).
-
-## Not yet connected or implemented
-- Live model providers and model routing.
-- Authentication and server-side user sessions.
-- Persistent server-side chat history and long-term memory.
-- File upload, parsing and retrieval.
-- Image/video/audio generation and editing APIs.
-- Live artifact rendering, version history and project database.
-- Browser/computer-use agent tools.
+## Still requires account-side provisioning and end-to-end verification
+- Firebase web app configuration and sign-in UI.
+- Cloudflare Worker deployment, D1 database/binding, rate-limit binding and Firebase project variable.
+- Verified AI chat from an authenticated browser session.
+- File upload, parsing, retrieval and long-term memory.
+- Provider adapters for image, realistic video, motion graphics and voice.
+- Sandboxed coding execution, browser/computer-use tools, and full project/agent runtime.
+- Native Android package and release testing.
 
 ## Security and budget
-- Do not place API keys in frontend code, local storage, GitHub or Notion.
-- Provider credentials must be stored as server-side secrets.
+- No provider API key belongs in browser code, local storage, GitHub or Notion.
+- D1 records are scoped by verified Firebase UID on every read/write.
+- The API refuses private workspace access until Firebase authentication and D1 are configured; chat additionally requires Workers AI and rate limiting.
 - Use free tiers/open models first. Paid APIs, credits, subscriptions or spending require Kumail's explicit approval.
-- Any external side effect (publishing, sending, deleting, spending, changing settings) requires explicit approval.
-- Nothing is auto-published. Social publishing is outside this platform's first milestone.
+- No merge, deployment, public release, or auto-publishing is performed without explicit approval.
 
-## Run locally
-Serve this directory with any static HTTP server, or publish the `platform/` path through a suitable Pages configuration. Open `index.html`.
-
-## Next engineering milestone
-Implement a secure Cloudflare Worker API with:
-1. provider adapter interface and health endpoint;
-2. first verified free/eligible model;
-3. request validation, rate limiting and CORS allowlist;
-4. per-user authentication before persistence;
-5. chat history and memory storage;
-6. file upload and retrieval as a separate protected route.
-
-Do not claim a provider or integration is connected until an end-to-end test succeeds.
+## D1 setup (operator provisioning required)
+Create a D1 database, bind it to the Worker as `DB`, then apply `schema.sql`. Configure `FIREBASE_PROJECT_ID` and a Workers Rate Limiting binding called `CHAT_LIMITER`. Only then can the protected endpoints become available.
