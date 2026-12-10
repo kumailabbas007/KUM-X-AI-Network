@@ -39,3 +39,5 @@ $$("[data-studio]").forEach(b=>b.addEventListener("click",()=>{const kind=b.data
 $("#sendCreative").addEventListener("click",()=>{const q=$("#creativePrompt").value.trim();if(!q){toast("Add a creative brief first.");return}setView("chat");$("#prompt").value="Help me prepare this "+$("#creativeType").value+" brief: "+q;$("#prompt").focus()});
 $("#projectChat").addEventListener("click",()=>{setView("chat");$("#prompt").focus()});
 $("#prompt").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("#chatForm").requestSubmit()}});
+
+if("serviceWorker" in navigator && location.protocol==="https:"){navigator.serviceWorker.register("./sw.js").catch(()=>{});}
