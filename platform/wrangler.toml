@@ -8,10 +8,9 @@ binding = "AI"
 [vars]
 APP_ORIGIN = "https://kumailabbas007.github.io"
 
-# Configure these in the Cloudflare dashboard before deployment:
-# - FIREBASE_PROJECT_ID: Firebase project ID (not a secret, but environment-specific)
-# - CHAT_LIMITER: create a Workers Rate Limiting binding named CHAT_LIMITER
-# - AI: Workers AI binding (declared above)
-#
-# The worker deliberately refuses chat requests until auth and rate limiting exist.
-# Never add provider API keys to this file or the Git repository.
+# Before deployment, create a D1 database and bind it as DB.
+# Apply schema.sql with: wrangler d1 execute <database-name> --file=./schema.sql
+# Configure FIREBASE_PROJECT_ID as a Worker variable.
+# Create a Workers Rate Limiting binding named CHAT_LIMITER.
+# AI is a Workers AI binding. Never put provider API keys in this file.
+# The API intentionally stays closed until auth, D1 and rate limiting exist.
