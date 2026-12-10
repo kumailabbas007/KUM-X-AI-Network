@@ -12,7 +12,22 @@ function addMessage(text,role){messages.push({text,role});renderMessage(text,rol
 function apiBase(){return (localStorage.getItem("kumx_api_base")||"").replace(/\/$/,"")}
 $("#saveSettings").addEventListener("click",()=>{const v=$("#apiBase").value.trim();if(v&&!/^https:\/\//i.test(v)){toast("Use a valid HTTPS backend URL.");return}localStorage.setItem("kumx_api_base",v);$("#settingsStatus").textContent=v?"Backend endpoint saved in this browser. Connection still needs testing.":"No backend endpoint saved.";toast("Settings saved.")});
 $("#apiBase").value=apiBase();$("#settingsStatus").textContent=apiBase()?"A backend endpoint is saved. Not yet verified.":"No backend endpoint saved in this browser.";
-$("#chatForm").addEventListener("submit",async e=>{e.preventDefault();const q=$("#prompt").value.trim();if(!q)return;addMessage(q,"user");$("#prompt").value="";const endpoint=apiBase();if(!endpoint){addMessage("The KUM-X workspace shell is ready, but its AI backend is not connected yet. Open Settings to add the HTTPS Worker endpoint after the server-side provider adapter has been deployed. No provider credentials should be placed in this browser.","assistant");return}const btn=$("#sendBtn");btn.disabled=true;try{const res=await fetch(endpoint+"/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({query:q,model:$("#modelSelect").value,files:files.map(f=>({name:f.name,type:f.type,size:f.size}))})});const data=await res.json();if(!res.ok)throw Error(data.error||"Backend request failed");addMessage(data.answer||"No answer returned.","assistant")}catch(err){addMessage("Backend connection failed: "+err.message,"assistant")}finally{btn.disabled=false}});
+
+$("#testConnection").addEventListener("click",async()=>{
+ const endpoint=apiBase();
+ if(!endpoint){toast("Save the Worker endpoint first.");return}
+ const b=$("#testConnection");b.disabled=true;b.textContent="Testing…";
+ try{
+  const r=await fetch(endpoint+"/health");
+  const d=await r.json();
+  if(!r.ok)throw Error(d.error||"Health check failed");
+  $("#settingsStatus").textContent="API reachable. Auth: "+(d.authConfigured?"configured":"missing")+" · AI: "+(d.modelBindingConfigured?"configured":"missing")+" · Rate limit: "+(d.rateLimitConfigured?"configured":"missing")+".";
+  toast("API health check completed.");
+ }catch(e){$("#settingsStatus").textContent="Connection test failed: "+e.message;toast("Could not reach the API.");}
+ finally{b.disabled=false;b.textContent="Test connection";}
+});
+
+$("#chatForm").addEventListener("submit",async e=>{e.preventDefault();const q=$("#prompt").value.trim();if(!q)return;addMessage(q,"user");$("#prompt").value="";const endpoint=apiBase();if(!endpoint){addMessage("The KUM-X workspace shell is ready, but its AI backend is not connected yet. Open Settings to add the HTTPS Worker endpoint after the server-side provider adapter has been deployed. No provider credentials should be placed in this browser.","assistant");return}const btn=$("#sendBtn");btn.disabled=true;try{const res=await fetch(endpoint+"/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({query:q,model:$("#modelSelect").value,history:messages.slice(0,-1).slice(-12).map(m=>({role:m.role,content:m.text})),files:files.map(f=>({name:f.name,type:f.type,size:f.size}))})});const data=await res.json();if(!res.ok)throw Error(data.error||"Backend request failed");addMessage(data.answer||"No answer returned.","assistant")}catch(err){addMessage("Backend connection failed: "+err.message,"assistant")}finally{btn.disabled=false}});
 $("#fileInput").addEventListener("change",e=>{files=[...e.target.files];$("#fileNames").textContent=files.length?files.map(f=>f.name).join(", "):"";if(files.length)toast("Files selected. Upload processing will be added with the secure file API.")});
 $$(".suggestion").forEach(b=>b.addEventListener("click",()=>{$("#prompt").value=b.dataset.prompt;$("#prompt").focus()}));
 const templates={document:"# Untitled document\n\nStart drafting here. You can edit this content directly.",code:"// KUM-X AI code artifact\n\nfunction main() {\n  // Your code here\n}\n\nmain();",plan:"# Project plan\n\n## Objective\n\n## Milestones\n1. Discovery\n2. Implementation\n3. Testing\n4. Launch\n\n## Open questions\n",blank:""};
