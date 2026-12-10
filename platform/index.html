@@ -53,7 +53,7 @@
 </section>
 <section class="view" id="settingsView">
   <div class="page-heading"><div class="eyebrow">PREFERENCES</div><h1>Settings</h1><p>Configure model routing and the secure KUM-X backend.</p></div>
-  <div class="settings-card"><label for="apiBase">KUM-X API endpoint</label><input id="apiBase" placeholder="https://your-worker.example.com/api"><p>Enter the backend URL only. Never paste provider API keys here. Keys belong in server-side secrets.</p><button class="primary-btn" id="saveSettings">Save endpoint</button><p id="settingsStatus" class="tiny muted">No backend endpoint saved in this browser.</p></div>
+  <div class="settings-card"><label for="apiBase">KUM-X API endpoint</label><input id="apiBase" placeholder="https://your-worker.example.com/api"><p>Enter the backend URL only. Never paste provider API keys here. Keys belong in server-side secrets.</p><div class="prompt-actions"><button class="primary-btn" id="saveSettings">Save endpoint</button><button class="outline-btn" id="testConnection">Test connection</button></div><p id="settingsStatus" class="tiny muted">No backend endpoint saved in this browser.</p></div>
   <div class="settings-card"><b>Provider status</b><p>Claude, OpenAI, Google and open-model routing are planned adapters. A provider is not connected until its server-side credentials and a successful test are verified.</p></div>
 </section>
 </main>
