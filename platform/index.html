@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101114"><meta name="description" content="KUM-X AI — your personal intelligence workspace.">
+<title>KUM-X AI</title><link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <a class="brand" href="#"><span class="brand-mark">KX</span><span>KUM-X <small>AI WORKSPACE</small></span></a>
+  <button class="new-chat" id="newChat">＋ <span>New chat</span></button>
+  <div class="side-label">WORKSPACE</div>
+  <nav class="nav">
+    <button class="nav-item active" data-view="chat"><span>◉</span> Chat</button>
+    <button class="nav-item" data-view="artifacts"><span>▤</span> Artifacts</button>
+    <button class="nav-item" data-view="studio"><span>▧</span> Creative studio</button>
+    <button class="nav-item" data-view="projects"><span>▦</span> Projects</button>
+  </nav>
+  <div class="side-label history-label">RECENT CHATS</div>
+  <div id="history" class="history"><p class="muted tiny">Your conversations will appear here.</p></div>
+  <div class="sidebar-bottom"><div class="user-chip"><div class="avatar">K</div><div><b>Personal workspace</b><small>Private session</small></div><span class="dots">•••</span></div></div>
+</aside>
+<main class="main">
+<header class="topbar">
+  <button class="mobile-menu" id="menuBtn" aria-label="Open menu">☰</button>
+  <div class="crumb">KUM-X AI <span>/</span> <b id="viewTitle">Chat</b></div>
+  <div class="top-actions"><span class="model-label">MODEL</span><select id="modelSelect" aria-label="AI model"><option value="auto">Auto · Best available</option><option value="open">Open model</option><option value="claude">Claude (API required)</option><option value="openai">OpenAI (API required)</option><option value="google">Google (API required)</option></select><button class="icon-btn" id="settingsBtn" title="Settings">⚙</button></div>
+</header>
+<section class="view active" id="chatView">
+  <div class="welcome" id="welcome"><div class="eyebrow">YOUR PERSONAL INTELLIGENCE</div><h1>What are we<br><em>building today?</em></h1><p>Think, create, edit and explore — all in one workspace.</p>
+  <div class="suggestions"><button class="suggestion" data-prompt="Help me research and plan a new project.">⌕ <span>Research a project</span></button><button class="suggestion" data-prompt="Build a responsive website and show me an editable artifact.">▤ <span>Build a website</span></button><button class="suggestion" data-prompt="Create a cinematic video concept with a scene-by-scene storyboard.">▧ <span>Plan a video</span></button></div></div>
+  <div class="conversation" id="conversation" aria-live="polite"></div>
+  <div class="composer-wrap"><div class="attach-row"><label class="attach-btn" for="fileInput">＋ Attach files</label><input id="fileInput" type="file" multiple hidden><span id="fileNames" class="muted tiny"></span></div><form id="chatForm" class="composer"><textarea id="prompt" rows="1" placeholder="Message KUM-X AI…" required></textarea><button id="sendBtn" type="submit" aria-label="Send message">↑</button></form><div class="disclaimer">AI can make mistakes. Verify important information. Provider connection is configured in Settings.</div></div>
+</section>
+<section class="view" id="artifactsView">
+  <div class="page-heading"><div class="eyebrow">CREATE & EDIT</div><h1>Artifacts</h1><p>Draft and refine documents, code, plans and interactive ideas in an editable workspace.</p></div>
+  <div class="editor-layout"><div class="editor-tools"><button class="tool active" data-template="document">Document</button><button class="tool" data-template="code">Code</button><button class="tool" data-template="plan">Project plan</button><button class="tool" data-template="blank">Blank</button></div><div class="editor-card"><div class="editor-top"><span id="artifactType">Untitled document</span><div><button class="small-btn" id="copyArtifact">Copy</button><button class="small-btn primary" id="downloadArtifact">Export .txt</button></div></div><input class="artifact-title" id="artifactTitle" value="Untitled document" aria-label="Artifact title"><textarea id="artifactBody" class="artifact-body" spellcheck="false" placeholder="Start writing or ask KUM-X AI to create something…"></textarea><div class="editor-foot">Local editable draft · Save/export available in this prototype</div></div></div>
+</section>
+<section class="view" id="studioView">
+  <div class="page-heading"><div class="eyebrow">MULTIMEDIA WORKSPACE</div><h1>Creative studio</h1><p>Plan images, cinematic videos, motion graphics and voice-led content.</p></div>
+  <div class="studio-grid">
+    <article class="studio-card"><div class="studio-icon">▧</div><div class="eyebrow">IMAGE LAB</div><h2>AI image generation</h2><p>Text-to-image, reference-guided concepts and image editing.</p><span class="status-pill">Provider connection required</span><button class="outline-btn" data-studio="image">Prepare image prompt ↗</button></article>
+    <article class="studio-card"><div class="studio-icon">▶</div><div class="eyebrow">VIDEO LAB</div><h2>Cinematic video</h2><p>Generate realistic clips from text or images using compatible video models.</p><span class="status-pill">Provider connection required</span><button class="outline-btn" data-studio="video">Prepare video prompt ↗</button></article>
+    <article class="studio-card"><div class="studio-icon">✧</div><div class="eyebrow">MOTION LAB</div><h2>Motion graphics</h2><p>Animated explainers, storyboards, titles and code-driven visual scenes.</p><span class="status-pill">Prototype workspace</span><button class="outline-btn" data-studio="motion">Create storyboard ↗</button></article>
+    <article class="studio-card"><div class="studio-icon">♫</div><div class="eyebrow">AUDIO LAB</div><h2>Voice & sound</h2><p>Voiceovers, narration, subtitles and sound design workflows.</p><span class="status-pill">Provider connection required</span><button class="outline-btn" data-studio="audio">Prepare audio brief ↗</button></article>
+  </div>
+  <div class="prompt-panel"><label for="creativePrompt">CREATIVE BRIEF</label><textarea id="creativePrompt" placeholder="Describe the image, video, motion graphic or audio you want to create…"></textarea><div class="prompt-actions"><select id="creativeType"><option>Realistic AI video</option><option>Animated explainer</option><option>AI image</option><option>Voiceover</option></select><button class="primary-btn" id="sendCreative">Send brief to chat ↗</button></div></div>
+</section>
+<section class="view" id="projectsView">
+  <div class="page-heading"><div class="eyebrow">YOUR WORK</div><h1>Projects</h1><p>Organize chats, files, artifacts and knowledge by project.</p></div>
+  <div class="empty-project"><div class="studio-icon">▦</div><h2>Your project space starts here.</h2><p>Project persistence and knowledge bases will be connected in the next backend milestone.</p><button class="primary-btn" id="projectChat">Start a project chat</button></div>
+</section>
+<section class="view" id="settingsView">
+  <div class="page-heading"><div class="eyebrow">PREFERENCES</div><h1>Settings</h1><p>Configure model routing and the secure KUM-X backend.</p></div>
+  <div class="settings-card"><label for="apiBase">KUM-X API endpoint</label><input id="apiBase" placeholder="https://your-worker.example.com/api"><p>Enter the backend URL only. Never paste provider API keys here. Keys belong in server-side secrets.</p><button class="primary-btn" id="saveSettings">Save endpoint</button><p id="settingsStatus" class="tiny muted">No backend endpoint saved in this browser.</p></div>
+  <div class="settings-card"><b>Provider status</b><p>Claude, OpenAI, Google and open-model routing are planned adapters. A provider is not connected until its server-side credentials and a successful test are verified.</p></div>
+</section>
+</main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="./app.js"></script>
+</body></html>
