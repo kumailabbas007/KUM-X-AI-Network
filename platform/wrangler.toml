@@ -1,0 +1,17 @@
+name = "kum-x-ai-api"
+main = "worker.js"
+compatibility_date = "2026-12-10"
+
+[ai]
+binding = "AI"
+
+[vars]
+APP_ORIGIN = "https://kumailabbas007.github.io"
+
+# Configure these in the Cloudflare dashboard before deployment:
+# - FIREBASE_PROJECT_ID: Firebase project ID (not a secret, but environment-specific)
+# - CHAT_LIMITER: create a Workers Rate Limiting binding named CHAT_LIMITER
+# - AI: Workers AI binding (declared above)
+#
+# The worker deliberately refuses chat requests until auth and rate limiting exist.
+# Never add provider API keys to this file or the Git repository.
